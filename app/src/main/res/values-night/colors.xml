@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_hub">#8AB4F8</color>
+    <color name="primary_hub_light">#303134</color>
+    <color name="primary_hub_dark">#174EA6</color>
+    <color name="surface_variant">#3C4043</color>
+    <color name="on_surface_variant">#BDC1C6</color>
+    <color name="chart_grid">#444746</color>
+    <color name="chart_text">#9AA0A6</color>
+    <color name="black">#FFFFFFFF</color>
+    <color name="white">#202124</color>
+    <color name="white_70">#B3202124</color>
+    <color name="white_40">#66202124</color>
+    <color name="status_red_bg">#3C1E1E</color>
+    <color name="status_red_text">#F28B82</color>
+    <color name="status_blue_bg">#1E2E3E</color>
+    <color name="status_blue_text">#8AB4F8</color>
+    <color name="status_yellow_bg">#3E351E</color>
+    <color name="status_yellow_text">#FDD663</color>
+</resources>
