@@ -2,6 +2,7 @@ package com.project.myinnovation
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
@@ -16,11 +17,16 @@ import java.util.*
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private var currentLanguage: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Apply locale before super.onCreate
+        val sharedPref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
+        currentLanguage = sharedPref.getString("USER_LANGUAGE", "en")
+        applyLocale(currentLanguage ?: "en")
+
         super.onCreate(savedInstanceState)
         
-        val sharedPref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
         val profession = sharedPref.getString("USER_PROFESSION", null)
         val name = sharedPref.getString("USER_NAME", "User")
         
@@ -37,7 +43,14 @@ class MainActivity : AppCompatActivity() {
 
         setSupportActionBar(binding.toolbar)
 
-        binding.tvUserGreeting.text = getString(R.string.user_greeting, name)
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        val greetingRes = when (hour) {
+            in 5..11 -> R.string.user_greeting
+            in 12..16 -> R.string.good_afternoon
+            in 17..20 -> R.string.good_evening
+            else -> R.string.good_night
+        }
+        binding.tvUserGreeting.text = getString(greetingRes, name)
 
         updateVisibilityBasedOnProfession(profession)
         setupClickListeners()
@@ -81,9 +94,17 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         
+        val sharedPref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
+        val lang = sharedPref.getString("USER_LANGUAGE", "en")
+        
+        // If language was changed in ProfileActivity, recreate MainActivity
+        if (lang != currentLanguage) {
+            recreate()
+            return
+        }
+
         if (!::binding.isInitialized) return
 
-        val sharedPref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
         val profession = sharedPref.getString("USER_PROFESSION", null)
         if (profession != null) {
             updateVisibilityBasedOnProfession(profession)
@@ -116,20 +137,36 @@ class MainActivity : AppCompatActivity() {
         calendar.add(Calendar.DAY_OF_YEAR, 1)
         val tomorrowStr = sdf.format(calendar.time)
 
-        val meals = listOf("Breakfast", "Lunch", "Dinner")
+        val meals = listOf(
+            getString(R.string.breakfast_label) to getString(R.string.breakfast_prefix),
+            getString(R.string.lunch_label) to getString(R.string.lunch_prefix),
+            getString(R.string.dinner_label) to getString(R.string.dinner_prefix)
+        )
 
         fun getDayStatus(dateStr: String): String {
-            val bookedMeals = meals.filter { meal ->
-                prefs.getString("booking_$dateStr#$meal", null) != null
+            val bookedMeals = meals.filter { (mealName, _) ->
+                // Note: The key in SharedPreferences remains in English to ensure data consistency
+                // during language switches.
+                val englishMealName = when(mealName) {
+                    getString(R.string.breakfast_label) -> "Breakfast"
+                    getString(R.string.lunch_label) -> "Lunch"
+                    else -> "Dinner"
+                }
+                prefs.getString("booking_$dateStr#$englishMealName", null) != null
             }
             
-            if (bookedMeals.isEmpty()) return "Not Booked"
+            if (bookedMeals.isEmpty()) return getString(R.string.not_booked)
             
-            return bookedMeals.joinToString(", ") { meal ->
-                val bookingKey = "$dateStr#$meal"
+            return bookedMeals.joinToString(", ") { (mealName, prefix) ->
+                val englishMealName = when(mealName) {
+                    getString(R.string.breakfast_label) -> "Breakfast"
+                    getString(R.string.lunch_label) -> "Lunch"
+                    else -> "Dinner"
+                }
+                val bookingKey = "$dateStr#$englishMealName"
                 val value = prefs.getString("booking_$bookingKey", "") ?: ""
                 val slot = value.split("|").getOrElse(0) { "" }.take(5)
-                "${meal.take(1)}: $slot"
+                getString(R.string.meal_status_short, prefix, slot)
             }
         }
 
@@ -188,5 +225,13 @@ class MainActivity : AppCompatActivity() {
             intent.putExtra("FEATURE_TYPE", "HEALTH")
             startActivity(intent)
         }
+    }
+
+    private fun applyLocale(langCode: String) {
+        val locale = Locale(langCode)
+        Locale.setDefault(locale)
+        val config = Configuration()
+        config.setLocale(locale)
+        resources.updateConfiguration(config, resources.displayMetrics)
     }
 }

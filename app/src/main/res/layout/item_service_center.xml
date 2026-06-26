@@ -6,9 +6,10 @@
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="8dp"
     app:cardCornerRadius="24dp"
-    app:cardElevation="6dp"
+    app:cardElevation="2dp"
     app:strokeWidth="1dp"
-    app:strokeColor="#E0E0E0">
+    app:strokeColor="@color/chart_grid"
+    app:cardBackgroundColor="@color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -30,7 +31,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Center Name"
-                android:textColor="#333333"
+                android:textColor="@color/black"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -55,11 +56,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:background="#F5F5F5"
+            android:background="@color/background_main"
             android:paddingHorizontal="8dp"
             android:paddingVertical="2dp"
             android:text="Banking"
-            android:textColor="#666666"
+            android:textColor="@color/on_surface_variant"
             android:textSize="11sp" />
 
         <!-- Address with small icon -->
@@ -74,7 +75,7 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@android:drawable/ic_menu_mylocation"
-                app:tint="#888888" />
+                app:tint="@color/on_surface_variant" />
 
             <TextView
                 android:id="@+id/tv_center_address"
@@ -82,7 +83,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:text="Main Road, Village A"
-                android:textColor="#666666"
+                android:textColor="@color/on_surface_variant"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -91,7 +92,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="16dp"
-            android:background="#F0F0F0" />
+            android:background="@color/chart_grid" />
 
         <!-- Footer: Info and Actions -->
         <LinearLayout
@@ -112,7 +113,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0.8 km away"
-                    android:textColor="#333333"
+                    android:textColor="@color/black"
                     android:textStyle="bold"
                     android:textSize="12sp" />
 
@@ -121,7 +122,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="09:00 - 17:00"
-                    android:textColor="#999999"
+                    android:textColor="@color/on_surface_variant"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -139,7 +140,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@android:drawable/ic_menu_recent_history"
-                    app:tint="#D32F2F" />
+                    app:tint="@color/status_red_text" />
 
                 <TextView
                     android:id="@+id/tv_wait_time"
@@ -147,7 +148,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:text="10 min wait"
-                    android:textColor="#D32F2F"
+                    android:textColor="@color/status_red_text"
                     android:textStyle="bold"
                     android:textSize="12sp" />
             </LinearLayout>

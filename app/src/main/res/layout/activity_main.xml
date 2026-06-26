@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FA"
+    android:background="@color/background_main"
     tools:context=".MainActivity">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -18,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title=""
-            app:navigationIcon="@android:drawable/ic_menu_sort_by_size"
+            app:navigationIcon="@null"
             app:navigationIconTint="@color/black" />
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -26,7 +26,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white"
+        android:background="@color/background_main"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -83,7 +83,7 @@
                             android:src="@android:drawable/ic_menu_today"
                             app:tint="@color/white"
                             android:background="@drawable/circle_background"
-                            android:backgroundTint="#40FFFFFF"
+                            android:backgroundTint="@color/white_40"
                             android:padding="10dp"/>
 
                         <TextView
@@ -91,7 +91,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginStart="16dp"
-                            android:text="Mess Booking"
+                            android:text="@string/mess_slot_booking"
                             android:textColor="@color/white"
                             android:textSize="20sp"
                             android:textStyle="bold"/>
@@ -106,7 +106,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#30FFFFFF"
+                        android:background="@color/white_40"
                         android:layout_marginVertical="16dp"/>
 
                     <TextView
@@ -154,7 +154,7 @@
                     app:cardCornerRadius="24dp"
                     app:cardElevation="0dp"
                     app:cardBackgroundColor="@color/status_red_bg"
-                    app:strokeColor="#FFDADA"
+                    app:strokeColor="@color/status_red_stroke"
                     app:strokeWidth="1dp">
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -186,7 +186,7 @@
                     app:cardCornerRadius="24dp"
                     app:cardElevation="0dp"
                     app:cardBackgroundColor="@color/status_blue_bg"
-                    app:strokeColor="#D0E7FF"
+                    app:strokeColor="@color/status_blue_stroke"
                     app:strokeWidth="1dp">
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -220,7 +220,7 @@
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
                 app:cardBackgroundColor="@color/status_yellow_bg"
-                app:strokeColor="#FFF176"
+                app:strokeColor="@color/status_yellow_stroke"
                 app:strokeWidth="1dp">
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -288,7 +288,7 @@
                                 android:layout_width="48dp"
                                 android:layout_height="48dp"
                                 android:src="@android:drawable/stat_sys_upload_done"
-                                app:tint="#2196F3"
+                                app:tint="@color/icon_network"
                                 android:background="@drawable/rounded_icon_container"
                                 android:backgroundTint="@color/status_blue_bg"
                                 android:padding="12dp" />
@@ -325,9 +325,9 @@
                                 android:layout_width="48dp"
                                 android:layout_height="48dp"
                                 android:src="@android:drawable/ic_menu_edit"
-                                app:tint="#4CAF50"
+                                app:tint="@color/icon_soil"
                                 android:background="@drawable/rounded_icon_container"
-                                android:backgroundTint="#F1F8E9"
+                                android:backgroundTint="@color/status_red_bg"
                                 android:padding="12dp"/>
                             <TextView
                                 android:layout_width="wrap_content"
@@ -362,9 +362,9 @@
                                 android:layout_width="48dp"
                                 android:layout_height="48dp"
                                 android:src="@android:drawable/ic_menu_view"
-                                app:tint="#FFC107"
+                                app:tint="@color/icon_lighting"
                                 android:background="@drawable/rounded_icon_container"
-                                android:backgroundTint="#FFF8E1"
+                                android:backgroundTint="@color/status_yellow_bg"
                                 android:padding="12dp"/>
                             <TextView
                                 android:layout_width="wrap_content"
@@ -398,9 +398,9 @@
                                 android:layout_width="48dp"
                                 android:layout_height="48dp"
                                 android:src="@android:drawable/ic_menu_camera"
-                                app:tint="#F44336"
+                                app:tint="@color/icon_health"
                                 android:background="@drawable/rounded_icon_container"
-                                android:backgroundTint="#FFEBEE"
+                                android:backgroundTint="@color/status_red_bg"
                                 android:padding="12dp"/>
                             <TextView
                                 android:layout_width="wrap_content"

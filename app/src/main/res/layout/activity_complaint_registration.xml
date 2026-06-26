@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FA">
+    android:background="@color/background_main">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/new_report_title"
-                android:textColor="#1A1C1E"
+                android:textColor="@color/black"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
@@ -46,7 +46,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/report_subtitle"
-                android:textColor="#6C757D"
+                android:textColor="@color/on_surface_variant"
                 android:textSize="14sp"
                 android:layout_marginBottom="24dp" />
 
@@ -113,7 +113,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Evidence"
-                        android:textColor="#1A1C1E"
+                        android:textColor="@color/black"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="8dp"/>
@@ -125,8 +125,8 @@
                         android:layout_marginBottom="24dp"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:cardBackgroundColor="#F8F9FA"
-                        app:strokeColor="#DEE2E6"
+                        app:cardBackgroundColor="@color/background_main"
+                        app:strokeColor="@color/chart_grid"
                         app:strokeWidth="1dp">
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -148,7 +148,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Add Photo Evidence"
-                                    android:textColor="#6C757D"
+                                    android:textColor="@color/on_surface_variant"
                                     android:textSize="13sp"
                                     android:layout_marginTop="8dp"/>
                             </LinearLayout>
@@ -179,7 +179,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Recent Reports"
-                android:textColor="#1A1C1E"
+                android:textColor="@color/black"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp"/>
@@ -196,7 +196,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="No reports yet. Your submissions will appear here."
-                    android:textColor="#ADB5BD"
+                    android:textColor="@color/on_surface_variant"
                     android:gravity="center"
                     android:padding="48dp"
                     android:textSize="14sp"/>

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FA">
+    android:background="@color/background_main">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -17,9 +17,9 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="@string/solar_savings_estimator"
-            app:titleTextColor="#1A1C1E"
+            app:titleTextColor="@color/black"
             app:navigationIcon="?attr/homeAsUpIndicator"
-            app:navigationIconTint="#1A1C1E" />
+            app:navigationIconTint="@color/black" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -41,7 +41,7 @@
                 app:cardCornerRadius="28dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="1dp"
-                app:strokeColor="#E0E0E0"
+                app:strokeColor="@color/chart_grid"
                 android:layout_marginBottom="24dp">
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -55,7 +55,7 @@
                         android:text="@string/configuration_label"
                         android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="#1A1C1E"
+                        android:textColor="@color/black"
                         android:layout_marginBottom="24dp"/>
 
                     <TextView
@@ -63,7 +63,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/building_type_label"
                         android:textSize="14sp"
-                        android:textColor="#5F6368"
+                        android:textColor="@color/on_surface_variant"
                         android:layout_marginBottom="8dp"/>
 
                     <RadioGroup
@@ -99,7 +99,7 @@
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusBottomEnd="16dp"
                         app:startIconDrawable="@android:drawable/ic_menu_send"
-                        app:startIconTint="#5F6368"
+                        app:startIconTint="@color/on_surface_variant"
                         android:layout_marginBottom="16dp">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_monthly_bill"
@@ -118,7 +118,7 @@
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusBottomEnd="16dp"
                         app:startIconDrawable="@android:drawable/ic_dialog_map"
-                        app:startIconTint="#5F6368"
+                        app:startIconTint="@color/on_surface_variant"
                         android:layout_marginBottom="16dp">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_roof_area"
@@ -132,7 +132,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/select_capacity"
                         android:textSize="14sp"
-                        android:textColor="#5F6368"
+                        android:textColor="@color/on_surface_variant"
                         android:layout_marginBottom="8dp"/>
 
                     <com.google.android.material.card.MaterialCardView
@@ -141,7 +141,7 @@
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="1dp"
-                        app:strokeColor="#DDDDDD"
+                        app:strokeColor="@color/chart_grid"
                         android:layout_marginBottom="28dp">
                         <Spinner
                             android:id="@+id/spinner_capacity"
@@ -179,7 +179,7 @@
                     android:text="@string/investment_dashboard"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="#1A1C1E"
+                    android:textColor="@color/black"
                     android:layout_marginBottom="16dp"
                     android:layout_marginStart="4dp"/>
 
@@ -201,7 +201,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/annual_savings_label"
-                            android:textColor="#B3FFFFFF"
+                            android:textColor="@color/white_70"
                             android:textSize="14sp"
                             android:textAllCaps="true"
                             android:letterSpacing="0.1"/>
@@ -218,7 +218,7 @@
                             android:id="@+id/tv_payback"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#E0E0E0"
+                            android:textColor="@color/white_70"
                             android:layout_marginTop="8dp"
                             android:textSize="15sp"
                             tools:text="Payback in ~3.5 years"/>
@@ -240,7 +240,7 @@
                         app:cardCornerRadius="20dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="1dp"
-                        app:strokeColor="#E0E0E0"
+                        app:strokeColor="@color/chart_grid"
                         android:layout_margin="4dp">
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -252,13 +252,13 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/system_cost_label"
                                 android:textSize="12sp"
-                                android:textColor="#5F6368"/>
+                                android:textColor="@color/on_surface_variant"/>
                             <TextView
                                 android:id="@+id/tv_total_cost"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textStyle="bold"
-                                android:textColor="#1A1C1E"
+                                android:textColor="@color/black"
                                 android:layout_marginTop="4dp"
                                 tools:text="₹3,00,000"/>
                         </LinearLayout>
@@ -271,7 +271,7 @@
                         app:cardCornerRadius="20dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="1dp"
-                        app:strokeColor="#E0E0E0"
+                        app:strokeColor="@color/chart_grid"
                         android:layout_margin="4dp">
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -283,13 +283,13 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/subsidy_label"
                                 android:textSize="12sp"
-                                android:textColor="#5F6368"/>
+                                android:textColor="@color/on_surface_variant"/>
                             <TextView
                                 android:id="@+id/tv_subsidy"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textStyle="bold"
-                                android:textColor="#388E3C"
+                                android:textColor="@color/status_green_text"
                                 android:layout_marginTop="4dp"
                                 tools:text="₹96,000"/>
                         </LinearLayout>
@@ -302,7 +302,7 @@
                         app:cardCornerRadius="20dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="1dp"
-                        app:strokeColor="#E0E0E0"
+                        app:strokeColor="@color/chart_grid"
                         android:layout_margin="4dp">
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -314,13 +314,13 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/net_investment_label"
                                 android:textSize="12sp"
-                                android:textColor="#5F6368"/>
+                                android:textColor="@color/on_surface_variant"/>
                             <TextView
                                 android:id="@+id/tv_net_cost"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textStyle="bold"
-                                android:textColor="#1A1C1E"
+                                android:textColor="@color/black"
                                 android:layout_marginTop="4dp"
                                 tools:text="₹2,04,000"/>
                         </LinearLayout>
@@ -332,7 +332,7 @@
                         android:layout_columnWeight="1"
                         app:cardCornerRadius="20dp"
                         app:cardElevation="0dp"
-                        app:cardBackgroundColor="#E8F5E9"
+                        app:cardBackgroundColor="@color/status_green_bg"
                         android:layout_margin="4dp">
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -344,13 +344,13 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/co2_reduction_label"
                                 android:textSize="12sp"
-                                android:textColor="#2E7D32"/>
+                                android:textColor="@color/status_green_text"/>
                             <TextView
                                 android:id="@+id/tv_co2_reduction"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textStyle="bold"
-                                android:textColor="#2E7D32"
+                                android:textColor="@color/status_green_text"
                                 android:layout_marginTop="4dp"
                                 tools:text="7,500 kg"/>
                         </LinearLayout>
@@ -365,7 +365,7 @@
                     app:cardCornerRadius="28dp"
                     app:cardElevation="0dp"
                     app:strokeWidth="1dp"
-                    app:strokeColor="#E0E0E0"
+                    app:strokeColor="@color/chart_grid"
                     android:layout_marginBottom="32dp">
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -378,13 +378,13 @@
                             android:layout_height="wrap_content"
                             android:text="@string/nearby_dealers"
                             android:textStyle="bold"
-                            android:textColor="#1A1C1E"
+                            android:textColor="@color/black"
                             android:textSize="18sp"/>
 
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
-                            android:background="#F0F0F0"
+                            android:background="@color/chart_grid"
                             android:layout_marginVertical="16dp"/>
 
                         <TextView
@@ -393,7 +393,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/dealer_list"
                             android:lineSpacingExtra="8dp"
-                            android:textColor="#444444"/>
+                            android:textColor="@color/on_surface_variant"/>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

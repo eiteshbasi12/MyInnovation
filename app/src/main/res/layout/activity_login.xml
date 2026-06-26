@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:padding="24dp"
     android:gravity="center_horizontal"
-    android:background="@color/white">
+    android:background="@color/background_main">
 
     <ImageView
         android:layout_width="120dp"
@@ -15,14 +15,16 @@
         android:src="@mipmap/ic_launcher_round" />
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/welcome_message"
         android:textColor="@color/black"
-        android:textSize="28sp"
+        android:textSize="24sp"
         android:textStyle="bold"
         android:layout_marginTop="24dp"
-        android:gravity="center"/>
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_login_name"
@@ -55,7 +57,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="New user? Register here"
+        android:text="@string/register_link"
         android:textColor="@color/primary_hub"
         android:textSize="14sp"
         android:textStyle="bold"

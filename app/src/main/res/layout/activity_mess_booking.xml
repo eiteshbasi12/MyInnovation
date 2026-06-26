@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FA"
+    android:background="@color/background_main"
     tools:context=".MessBookingActivity">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -18,9 +18,9 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="Mess Reservation"
-            app:titleTextColor="#212529"
+            app:titleTextColor="@color/black"
             app:navigationIcon="?attr/homeAsUpIndicator"
-            app:navigationIconTint="#212529" />
+            app:navigationIconTint="@color/black" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -45,7 +45,8 @@
                 app:cardCornerRadius="24dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/white"
-                app:strokeWidth="0dp">
+                app:strokeColor="@color/chart_grid"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -57,7 +58,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/select_mess_label"
-                        android:textColor="#1A1C1E"
+                        android:textColor="@color/black"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="12dp"/>
@@ -96,7 +97,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/select_date_label"
-                        android:textColor="#1A1C1E"
+                        android:textColor="@color/black"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="12dp"/>
@@ -135,7 +136,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/select_meal_label"
-                        android:textColor="#1A1C1E"
+                        android:textColor="@color/black"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="12dp"/>
@@ -191,7 +192,8 @@
                 app:cardCornerRadius="24dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/white"
-                app:strokeWidth="0dp">
+                app:strokeColor="@color/chart_grid"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -203,7 +205,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/available_slots_label"
-                        android:textColor="#1A1C1E"
+                        android:textColor="@color/black"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="4dp"/>
@@ -212,7 +214,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/choose_timing_msg"
-                        android:textColor="#6C757D"
+                        android:textColor="@color/on_surface_variant"
                         android:textSize="14sp"
                         android:layout_marginBottom="16dp"/>
 
@@ -224,7 +226,8 @@
                         app:singleSelection="true"
                         app:selectionRequired="true"
                         app:chipSpacingVertical="8dp"
-                        app:chipSpacingHorizontal="8dp">
+                        app:chipSpacingHorizontal="8dp"
+                        style="@style/Widget.MaterialComponents.ChipGroup">
                         <!-- Programmatic Chips -->
                     </com.google.android.material.chip.ChipGroup>
 
@@ -292,7 +295,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="Date: 09/04/2026\nTime: 09:30 - 10:00"
-                            android:textColor="#1A1C1E"
+                            android:textColor="@color/black"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             android:gravity="center"
@@ -320,7 +323,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="20dp"
                             android:text="@string/daily_pass_qr_msg"
-                            android:textColor="#6C757D"
+                            android:textColor="@color/on_surface_variant"
                             android:textSize="14sp"
                             android:textStyle="italic" />
 
@@ -343,7 +346,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/cancel_booking_btn"
-                        android:textColor="#D32F2F"
+                        android:textColor="@color/status_red_text"
                         android:layout_margin="12dp"
                         android:textAllCaps="false"
                         android:textSize="15sp"/>

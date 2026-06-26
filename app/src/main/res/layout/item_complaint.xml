@@ -7,7 +7,8 @@
     app:cardCornerRadius="24dp"
     app:cardElevation="2dp"
     app:cardBackgroundColor="@color/white"
-    app:strokeWidth="0dp">
+    app:strokeColor="@color/chart_grid"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -32,7 +33,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Pothole"
-                    android:textColor="#1A1C1E"
+                    android:textColor="@color/black"
                     android:textSize="18sp"
                     android:textStyle="bold" />
                 <TextView
@@ -40,7 +41,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="#INV123456"
-                    android:textColor="#6C757D"
+                    android:textColor="@color/on_surface_variant"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -62,7 +63,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Large pothole near the main gate."
-            android:textColor="#495057"
+            android:textColor="@color/on_surface_variant"
             android:textSize="14sp"
             android:layout_marginBottom="20dp"
             android:maxLines="2"
@@ -73,9 +74,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#F8F9FA"
-            android:padding="12dp"
-            android:backgroundTint="#F1F3F5">
+            android:background="@color/background_main"
+            android:padding="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -98,7 +98,7 @@
                     android:layout_width="0dp"
                     android:layout_height="4dp"
                     android:layout_weight="1"
-                    android:background="#DEE2E6"
+                    android:background="@color/chart_grid"
                     android:layout_marginEnd="4dp"/>
 
                 <!-- Stage 3: Planned -->
@@ -107,7 +107,7 @@
                     android:layout_width="0dp"
                     android:layout_height="4dp"
                     android:layout_weight="1"
-                    android:background="#DEE2E6"
+                    android:background="@color/chart_grid"
                     android:layout_marginEnd="4dp"/>
 
                 <!-- Stage 4: Fixed -->
@@ -116,7 +116,7 @@
                     android:layout_width="0dp"
                     android:layout_height="4dp"
                     android:layout_weight="1"
-                    android:background="#DEE2E6" />
+                    android:background="@color/chart_grid" />
             </LinearLayout>
 
             <LinearLayout
@@ -130,7 +130,7 @@
                     android:layout_weight="1"
                     android:text="Submitted"
                     android:textSize="10sp"
-                    android:textColor="#6C757D"
+                    android:textColor="@color/on_surface_variant"
                     android:gravity="start"/>
                 <TextView
                     android:layout_width="0dp"
@@ -138,7 +138,7 @@
                     android:layout_weight="1"
                     android:text="Reviewed"
                     android:textSize="10sp"
-                    android:textColor="#6C757D"
+                    android:textColor="@color/on_surface_variant"
                     android:gravity="center"/>
                 <TextView
                     android:layout_width="0dp"
@@ -146,7 +146,7 @@
                     android:layout_weight="1"
                     android:text="Planned"
                     android:textSize="10sp"
-                    android:textColor="#6C757D"
+                    android:textColor="@color/on_surface_variant"
                     android:gravity="center"/>
                 <TextView
                     android:layout_width="0dp"
@@ -154,7 +154,7 @@
                     android:layout_weight="1"
                     android:text="Fixed"
                     android:textSize="10sp"
-                    android:textColor="#6C757D"
+                    android:textColor="@color/on_surface_variant"
                     android:gravity="end"/>
             </LinearLayout>
         </LinearLayout>
@@ -165,9 +165,10 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:text="10 Oct 2023, 10:30"
-            android:textColor="#ADB5BD"
+            android:textColor="@color/on_surface_variant"
             android:textSize="11sp"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="12dp"
+            android:alpha="0.7"/>
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

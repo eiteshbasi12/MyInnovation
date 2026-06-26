@@ -151,7 +151,12 @@ class MessBookingActivity : AppCompatActivity() {
             } else {
                 getString(R.string.no_slots_available, selectedMeal)
             }
-            val chip = Chip(this).apply { text = emptyMsg; isEnabled = false }
+            val chip = Chip(this).apply {
+                text = emptyMsg
+                isEnabled = false
+                setChipBackgroundColorResource(R.color.surface_variant)
+                setTextColor(ContextCompat.getColor(context, R.color.on_surface_variant))
+            }
             binding.chipGroupSlots.addView(chip)
         }
     }

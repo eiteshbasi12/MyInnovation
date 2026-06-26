@@ -15,8 +15,19 @@
     <color name="white_40">#66FFFFFF</color>
     <color name="status_red_bg">#FFF0F0</color>
     <color name="status_red_text">#B71C1C</color>
+    <color name="status_red_stroke">#FFDADA</color>
     <color name="status_blue_bg">#F0F7FF</color>
     <color name="status_blue_text">#0D47A1</color>
+    <color name="status_blue_stroke">#D0E7FF</color>
     <color name="status_yellow_bg">#FFF9C4</color>
     <color name="status_yellow_text">#F57F17</color>
+    <color name="status_yellow_stroke">#FFF176</color>
+    <color name="status_green_bg">#E8F5E9</color>
+    <color name="status_green_text">#2E7D32</color>
+    <color name="status_green_stroke">#C8E6C9</color>
+    <color name="background_main">#F8F9FA</color>
+    <color name="icon_network">#2196F3</color>
+    <color name="icon_soil">#4CAF50</color>
+    <color name="icon_lighting">#FFC107</color>
+    <color name="icon_health">#F44336</color>
 </resources>

@@ -8,6 +8,7 @@
     android:background="@color/white">
 
     <TextView
+        android:id="@+id/tv_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/select_profession"
@@ -15,6 +16,54 @@
         android:textSize="28sp"
         android:textStyle="bold"
         android:layout_marginTop="32dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/select_language"
+        android:textColor="@color/on_surface_variant"
+        android:textSize="16sp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="@color/surface_variant">
+
+        <RadioGroup
+            android:id="@+id/rg_languages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <RadioButton
+                android:id="@+id/rb_english"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lang_english"
+                android:checked="true"/>
+
+            <RadioButton
+                android:id="@+id/rb_hindi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lang_hindi"/>
+
+            <RadioButton
+                android:id="@+id/rb_telugu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lang_telugu"/>
+        </RadioGroup>
+    </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_name"
@@ -33,6 +82,7 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <TextView
+        android:id="@+id/tv_prof_prompt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/profession_prompt"
@@ -138,12 +188,22 @@
         android:textStyle="bold"
         android:layout_marginBottom="8dp"/>
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_reset_profile"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/register_again_btn"
+        android:textColor="@color/status_red_text"
+        android:visibility="gone"
+        android:layout_marginBottom="8dp"/>
+
     <TextView
         android:id="@+id/tv_login_link"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:text="Already have an account? Login"
+        android:text="@string/already_have_account"
         android:textColor="@color/primary_hub"
         android:textSize="14sp"
         android:textStyle="bold"

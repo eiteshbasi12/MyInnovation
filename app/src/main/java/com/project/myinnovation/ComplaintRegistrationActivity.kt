@@ -161,7 +161,9 @@ class ComplaintRegistrationActivity : AppCompatActivity() {
 
     private fun updatePipeline(itemBinding: ItemComplaintBinding, status: String) {
         val activeColor = ContextCompat.getColor(this, R.color.primary_hub)
-        val inactiveColor = Color.parseColor("#DEE2E6")
+        val inactiveColor = ContextCompat.getColor(this, R.color.chart_grid)
+
+        itemBinding.tvItemStatus.setTextColor(Color.WHITE) // Default for badges
 
         when (status) {
             "Submitted" -> {
@@ -169,18 +171,21 @@ class ComplaintRegistrationActivity : AppCompatActivity() {
                 itemBinding.step2.setBackgroundColor(inactiveColor)
                 itemBinding.step3.setBackgroundColor(inactiveColor)
                 itemBinding.step4.setBackgroundColor(inactiveColor)
+                itemBinding.tvItemStatus.setBackgroundResource(R.drawable.badge_background)
             }
             "Reviewed" -> {
                 itemBinding.step1.setBackgroundColor(activeColor)
                 itemBinding.step2.setBackgroundColor(activeColor)
                 itemBinding.step3.setBackgroundColor(inactiveColor)
                 itemBinding.step4.setBackgroundColor(inactiveColor)
+                itemBinding.tvItemStatus.setBackgroundResource(R.drawable.badge_background)
             }
             "Planned" -> {
                 itemBinding.step1.setBackgroundColor(activeColor)
                 itemBinding.step2.setBackgroundColor(activeColor)
                 itemBinding.step3.setBackgroundColor(activeColor)
                 itemBinding.step4.setBackgroundColor(inactiveColor)
+                itemBinding.tvItemStatus.setBackgroundResource(R.drawable.badge_background)
             }
             "Fixed" -> {
                 itemBinding.step1.setBackgroundColor(activeColor)
@@ -188,6 +193,7 @@ class ComplaintRegistrationActivity : AppCompatActivity() {
                 itemBinding.step3.setBackgroundColor(activeColor)
                 itemBinding.step4.setBackgroundColor(activeColor)
                 itemBinding.tvItemStatus.setBackgroundResource(R.drawable.badge_background_fixed)
+                itemBinding.tvItemStatus.setTextColor(ContextCompat.getColor(this, R.color.status_green_text))
             }
         }
     }

@@ -1,33 +1,32 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Outer Glow / Idea Aura -->
     <path
-        android:fillType="evenOdd"
-        android:pathData="M32,64C32,64 38.39,52 54,52C69.61,52 76,64 76,64L76,64C76,64 69.61,76 54,76C38.39,76 32,64 32,64Z"
-        android:strokeWidth="1">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="76"
-                android:endY="64"
-                android:startX="32"
-                android:startY="64"
-                android:type="linear">
-                <item
-                    android:color="#FF00E5FF"
-                    android:offset="0" />
-                <item
-                    android:color="#FF00B0FF"
-                    android:offset="1" />
-            </gradient>
-        </aapt:attr>
-    </path>
+        android:pathData="M54,54m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"
+        android:fillColor="#1A00E5FF" />
+
+    <!-- Lightbulb Base/Screws -->
+    <path
+        android:fillColor="#90A4AE"
+        android:pathData="M44,72h20v4h-20zM46,78h16v3h-16z" />
+
+    <!-- Lightbulb Glass -->
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M54,24c-11,0 -20,9 -20,20c0,6.5 3,12 8,16l0,8c0,1.1 0.9,2 2,2l20,0c1.1,0 2,-0.9 2,-2l0,-8c5,-4 8,-9.5 8,-16c0,-11 -9,-20 -20,-20z" />
+
+    <!-- Reflection on Glass -->
+    <path
+        android:fillColor="#40FFFFFF"
+        android:pathData="M44,34a10,10 0,0 1,6 -8" />
+
+    <!-- Filament/Innovation Spark -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,48C58.42,48 62,44.42 62,40C62,35.58 58.42,32 54,32C49.58,32 46,35.58 46,40C46,44.42 49.58,48 54,48Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,56C51.79,56 50,57.79 50,60C50,62.21 51.79,64 54,64C56.21,64 58,62.21 58,60C58,57.79 56.21,56 54,56Z" />
+        android:pathData="M54,38l-2,6l2,6l2,-6z" />
+
 </vector>

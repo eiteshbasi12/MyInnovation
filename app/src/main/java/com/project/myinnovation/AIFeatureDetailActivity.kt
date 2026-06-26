@@ -11,8 +11,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
-import android.text.Editable
-import android.text.TextWatcher
 import android.util.Log
 import android.view.MenuItem
 import android.view.View
@@ -75,7 +73,7 @@ class AIFeatureDetailActivity : AppCompatActivity() {
                 
                 val featureType = intent.getStringExtra("FEATURE_TYPE") ?: ""
                 if (featureType == "SOIL") {
-                    startSoilSensorSimulation()
+                    // startSoilSensorSimulation() - Handled by direct button click now
                 }
             }
         }
@@ -117,11 +115,11 @@ class AIFeatureDetailActivity : AppCompatActivity() {
                 if (profession == "EMPLOYEE" || profession == "ALL") {
                     binding.exerciseReminderCard.visibility = View.VISIBLE
                     binding.exerciseReminderCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.status_blue_bg))
-                    binding.tvRecommendedExercise.text = "Watch Network Analysis Tutorial"
-                    binding.btnWatchDemo.text = "Watch Demo"
+                    binding.tvRecommendedExercise.text = getString(R.string.network_tutorial_title)
+                    binding.btnWatchDemo.text = getString(R.string.watch_demo)
                     binding.btnWatchDemo.setOnClickListener {
                         val intent = Intent(this, VideoPlayerActivity::class.java).apply {
-                            putExtra("VIDEO_TITLE", "Network Analysis Guide")
+                            putExtra("VIDEO_TITLE", getString(R.string.network_guide_title))
                             putExtra("VIDEO_RES_ID", R.raw.spine_stretch) // Using existing video as placeholder
                         }
                         startActivity(intent)
@@ -132,22 +130,15 @@ class AIFeatureDetailActivity : AppCompatActivity() {
                 binding.toolbar.title = getString(R.string.soil_analysis)
                 binding.featureTitle.text = getString(R.string.soil_health_lab)
                 binding.featureDescription.text = getString(R.string.soil_analysis_desc)
-                binding.featureIcon.setImageResource(android.R.drawable.ic_menu_camera)
-                binding.btnAction.text = getString(R.string.scan_soil_sample)
+                binding.featureIcon.setImageResource(android.R.drawable.ic_menu_edit)
+                binding.btnAction.text = getString(R.string.start_analysis)
                 
                 setupSoilRadarChart()
                 
                 binding.btnAction.setOnClickListener {
                     if (!isSoilAnalyzing) {
-                        val takePictureIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-                        cameraLauncher.launch(takePictureIntent)
+                        startSoilSensorSimulation()
                     }
-                }
-
-                // Farmers might want manual input too
-                if (profession == "FARMER" || profession == "ALL") {
-                    binding.soilInputCard.visibility = View.VISIBLE
-                    setupSoilInputListeners()
                 }
             }
             "LIGHTING" -> {
@@ -189,7 +180,7 @@ class AIFeatureDetailActivity : AppCompatActivity() {
                     
                     if (videoResId != -1) {
                         val intent = Intent(this, VideoPlayerActivity::class.java).apply {
-                            putExtra("VIDEO_TITLE", exercise.substringBefore(" recommended"))
+                            putExtra("VIDEO_TITLE", exercise)
                             putExtra("VIDEO_RES_ID", videoResId)
                         }
                         startActivity(intent)
@@ -199,28 +190,6 @@ class AIFeatureDetailActivity : AppCompatActivity() {
                 }
             }
         }
-    }
-
-    private fun setupSoilInputListeners() {
-        val watcher = object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable?) {
-                val nStr = binding.etNitrogen.text.toString()
-                val pStr = binding.etPhosphorus.text.toString()
-                if (nStr.isNotEmpty() && pStr.isNotEmpty()) {
-                    val n = nStr.toFloatOrNull() ?: 0f
-                    val p = pStr.toFloatOrNull() ?: 0f
-                    updateSoilUI(n, p, 40f, 45f, 6.5f)
-                    
-                    val rec = if (n > 50) getString(R.string.high_nitrogen_rec) else getString(R.string.mod_nitrogen_rec)
-                    binding.tvSoilRecommendation.text = "${getString(R.string.ai_recommendation_prefix)}$rec"
-                    binding.soilAnalysisCard.visibility = View.VISIBLE
-                }
-            }
-        }
-        binding.etNitrogen.addTextChangedListener(watcher)
-        binding.etPhosphorus.addTextChangedListener(watcher)
     }
 
     private fun checkCameraPermission() {
@@ -286,7 +255,7 @@ class AIFeatureDetailActivity : AppCompatActivity() {
         isMonitoring = true
         binding.networkMonitorCard.visibility = View.VISIBLE
         binding.placeholderText.visibility = View.GONE
-        binding.btnAction.text = "Stop Monitoring"
+        binding.btnAction.text = getString(R.string.stop_monitoring)
         
         handler.post(object : Runnable {
             override fun run() {
@@ -305,9 +274,22 @@ class AIFeatureDetailActivity : AppCompatActivity() {
     }
 
     private fun updateNetworkUI(latency: Float, packetLoss: Float) {
-        binding.tvLatency.text = "${latency.toInt()} ms"
-        binding.tvPacketLoss.text = String.format("%.1f%%", packetLoss)
+        binding.tvLatency.text = getString(R.string.latency_format, latency.toInt())
+        binding.tvPacketLoss.text = getString(R.string.packet_loss_format, packetLoss)
         
+        // Randomly simulate a "high data usage" statement
+        val apps = listOf("googledev.com", "aws", "GitHub", "Netflix", "YouTube")
+        if (Random.nextInt(100) < 30) { // 30% chance to show/update statement
+            val randomApp = apps.random()
+            binding.tvNetworkStatement.visibility = View.VISIBLE
+            binding.tvNetworkStatement.text = getString(R.string.network_usage_high_format, randomApp)
+        } else if (!binding.tvNetworkStatement.isShown && Random.nextInt(100) < 20) {
+            // Initial show
+            val randomApp = apps.random()
+            binding.tvNetworkStatement.visibility = View.VISIBLE
+            binding.tvNetworkStatement.text = getString(R.string.network_usage_normal_format, randomApp)
+        }
+
         networkData.add(Entry(dataCount++, latency))
         if (networkData.size > 20) networkData.removeAt(0)
         
@@ -383,8 +365,9 @@ class AIFeatureDetailActivity : AppCompatActivity() {
     }
 
     private fun updateSoilUI(n: Float, p: Float, k: Float, moist: Float, ph: Float) {
-        binding.tvMoisture.text = String.format("%.1f%%", moist)
-        binding.tvPh.text = String.format("%.1f", ph)
+        binding.tvMoisture.text = getString(R.string.moisture_format, moist)
+        binding.tvPh.text = getString(R.string.ph_format, ph)
+        binding.tvNpkRatio.text = getString(R.string.npk_format, "${n.toInt()}:${p.toInt()}:${k.toInt()}")
         
         val entries = listOf(
             RadarEntry(n), RadarEntry(p), RadarEntry(k), RadarEntry(moist), RadarEntry(ph * 10)
@@ -409,10 +392,13 @@ class AIFeatureDetailActivity : AppCompatActivity() {
         binding.btnAction.text = getString(R.string.scan_soil_sample)
         
         val rec = StringBuilder()
-        rec.append("• ${getString(R.string.fertilizer_rec_format, "Nitrogen (Urea)", "2.5kg/acre", "Early Morning")}\n")
-        rec.append("• ${getString(R.string.fertilizer_rec_format, "Potash", "1.2kg/acre", "Pre-sunset")}\n")
-        rec.append("• Warning: pH level slightly acidic. Add 500g Lime per bed to neutralize.\n")
-        rec.append("• AI Analysis: High probability of Yellow Rust if moisture exceeds 65%. Apply preventative fungicide (Propiconazole) within 48h.")
+        // Statistical Decision Support
+        rec.append("• ${getString(R.string.fertilizer_rec_format, getString(R.string.soil_rec_nitrogen), "2.5kg/acre", "Early Morning")}\n")
+        rec.append("• ${getString(R.string.fertilizer_rec_format, getString(R.string.soil_rec_potash), "1.2kg/acre", "Pre-sunset")}\n\n")
+        
+        // Risk Analysis
+        rec.append("• ${getString(R.string.soil_risk_warning)}\n\n")
+        rec.append("• ${getString(R.string.soil_disease_risk)}")
         
         binding.tvSoilRecommendation.text = rec.toString()
         binding.tvSoilRecommendation.setTextColor(Color.parseColor("#1B5E20"))
@@ -451,7 +437,7 @@ class AIFeatureDetailActivity : AppCompatActivity() {
         isLightingActive = true
         binding.lightingControlCard.visibility = View.VISIBLE
         binding.placeholderText.visibility = View.GONE
-        binding.btnAction.text = "Deactivate Adaptive Mode"
+        binding.btnAction.text = getString(R.string.deactivate_adaptive_mode)
         
         handler.post(object : Runnable {
             override fun run() {
@@ -476,18 +462,18 @@ class AIFeatureDetailActivity : AppCompatActivity() {
         isLightingActive = false
         binding.btnAction.text = getString(R.string.connect_lighting)
         binding.resultText.visibility = View.VISIBLE
-        binding.resultText.text = "Adaptive Mode Deactivated. Reverting to manual control."
+        binding.resultText.text = getString(R.string.adaptive_mode_deactivated)
     }
 
     private fun updateLightingUI(outdoor: Float, ledPercent: Int, total: Float) {
         val labelCol = ContextCompat.getColor(this, R.color.chart_text)
-        binding.tvOutdoorLux.text = getString(R.string.outdoor_lux_label, outdoor)
-        binding.tvIndoorBrightness.text = getString(R.string.indoor_brightness_label, ledPercent)
+        binding.tvOutdoorLux.text = getString(R.string.outdoor_lux_format, outdoor)
+        binding.tvIndoorBrightness.text = getString(R.string.smart_led_output_format, ledPercent)
         binding.lightingProgress.progress = ledPercent
         
         // Calculate energy saved (assuming 100% LED was previous default)
         val energySaved = 100 - ledPercent
-        binding.tvEnergySaved.text = getString(R.string.energy_saved_label, energySaved)
+        binding.tvEnergySaved.text = getString(R.string.energy_saved_format, energySaved)
 
         val entries = listOf(
             BarEntry(0f, outdoor),
@@ -559,11 +545,11 @@ class AIFeatureDetailActivity : AppCompatActivity() {
             else -> "POOR (Adjust Back)"
         }
         
-        binding.tvPostureStatus.text = getString(R.string.posture_status_label, status)
+        binding.tvPostureStatus.text = getString(R.string.posture_status_format, status)
         binding.tvPostureStatus.setTextColor(if (score > 50) Color.parseColor("#1A73E8") else Color.RED)
         
-        binding.tvChairPressure.text = "Pressure: $pressure"
-        binding.tvEyeFatigue.text = "Fatigue: $fatigue"
+        binding.tvChairPressure.text = getString(R.string.pressure_format, pressure)
+        binding.tvEyeFatigue.text = getString(R.string.eye_fatigue_format, fatigue)
     }
 
     private fun showExerciseReminder() {
@@ -573,7 +559,7 @@ class AIFeatureDetailActivity : AppCompatActivity() {
             getString(R.string.eye_exercise),
             getString(R.string.hand_exercise)
         )
-        binding.tvRecommendedExercise.text = "${exercises.random()} recommended now."
+        binding.tvRecommendedExercise.text = getString(R.string.exercise_recommendation_format, exercises.random())
     }
 
     override fun onDestroy() {
@@ -582,6 +568,16 @@ class AIFeatureDetailActivity : AppCompatActivity() {
         isSoilAnalyzing = false
         isLightingActive = false
         isHealthGuardActive = false
+        
+        try {
+            val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
+            if (cameraProviderFuture.isDone) {
+                cameraProviderFuture.get().unbindAll()
+            }
+        } catch (e: Exception) {
+            Log.e("AIFeatureDetail", "Error unbinding camera", e)
+        }
+
         cameraExecutor.shutdown()
         handler.removeCallbacksAndMessages(null)
     }

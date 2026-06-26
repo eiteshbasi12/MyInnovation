@@ -2,19 +2,24 @@ package com.project.myinnovation
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.project.myinnovation.databinding.ActivityLoginBinding
+import java.util.*
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val sharedPref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
+        val currentLang = sharedPref.getString("USER_LANGUAGE", "en")
+        setLocale(currentLang ?: "en")
+
         super.onCreate(savedInstanceState)
         
-        val sharedPref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
         val savedName = sharedPref.getString("USER_NAME", null)
 
         // If no user is registered, go to Profile (Register) Activity
@@ -46,5 +51,13 @@ class LoginActivity : AppCompatActivity() {
         binding.tvRegisterLink.setOnClickListener {
             startActivity(Intent(this, ProfileActivity::class.java))
         }
+    }
+
+    private fun setLocale(langCode: String) {
+        val locale = Locale(langCode)
+        Locale.setDefault(locale)
+        val config = Configuration()
+        config.setLocale(locale)
+        resources.updateConfiguration(config, resources.displayMetrics)
     }
 }
